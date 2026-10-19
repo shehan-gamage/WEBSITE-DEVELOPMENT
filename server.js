@@ -1046,7 +1046,6 @@ app.post('/api/careers', rateLimit('careers', MAIL_RATE_LIMIT, MAIL_RATE_WINDOW)
   const email    = clip(req.body?.email, EMAIL_MAX);
   const phone    = clip(req.body?.phone, 40);
   const position = clip(req.body?.position, 160);
-  const cvLink   = clip(req.body?.cvLink, 500);
   const message  = clip(req.body?.message, 5000);
 
   if (!name || !email || !message) {
@@ -1056,7 +1055,7 @@ app.post('/api/careers', rateLimit('careers', MAIL_RATE_LIMIT, MAIL_RATE_WINDOW)
     return res.status(400).json({ error: 'A valid email is required.' });
   }
 
-  const submission = { name, email, phone, position, cvLink, message };
+  const submission = { name, email, phone, position, message };
   const ok = () => res.json({
     success: true,
     redirect: '/thank-you',
@@ -1068,8 +1067,8 @@ app.post('/api/careers', rateLimit('careers', MAIL_RATE_LIMIT, MAIL_RATE_WINDOW)
       console.warn(`[careers] SMTP unconfigured — captured via fallback webhook. tag=${piiTag(email)}`);
       return ok();
     }
-    const present = [name && 'name', email && 'email', phone && 'phone', position && 'position',
-                     cvLink && 'cvLink', message && 'message'].filter(Boolean).join(',');
+    const present = [name && 'name', email && 'email', phone && 'phone',
+                     position && 'position', message && 'message'].filter(Boolean).join(',');
     console.warn(`[careers] Email not configured, no fallback sink — accepted, not logged (PII). tag=${piiTag(email)} fields=${present}`);
     return ok();
   }
@@ -1079,7 +1078,6 @@ app.post('/api/careers', rateLimit('careers', MAIL_RATE_LIMIT, MAIL_RATE_WINDOW)
     `Email:     ${email}`,
     phone    ? `Phone:     ${phone}`    : null,
     position ? `Role:      ${position}` : null,
-    cvLink   ? `CV link:   ${cvLink}`   : null,
     '',
     'Covering note:',
     message,
@@ -1093,7 +1091,6 @@ app.post('/api/careers', rateLimit('careers', MAIL_RATE_LIMIT, MAIL_RATE_WINDOW)
       <tr><td><strong>Email</strong></td><td>${esc(email)}</td></tr>
       ${phone    ? `<tr><td><strong>Phone</strong></td><td>${esc(phone)}</td></tr>` : ''}
       ${position ? `<tr><td><strong>Role</strong></td><td>${esc(position)}</td></tr>` : ''}
-      ${cvLink   ? `<tr><td><strong>CV link</strong></td><td>${esc(cvLink)}</td></tr>` : ''}
     </table>
     <p style="font-family:Arial,sans-serif;font-size:14px;white-space:pre-wrap;margin-top:16px"><strong>Covering note:</strong><br>${esc(message)}</p>`;
 
