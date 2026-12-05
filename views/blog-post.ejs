@@ -36,7 +36,7 @@
         <% if (post.gallery) { %>
           <div class="post-carousel" data-carousel aria-roledescription="carousel" aria-label="Event Photos">
             <div class="post-carousel-track" tabindex="0">
-              <% post.gallery.forEach(function(img, i) { %><img src="<%= img.src %>" alt="<%= img.alt %>" loading="<%= i ? 'lazy' : 'eager' %>" decoding="async" width="1600" height="1200"><% }); %>
+              <% post.gallery.forEach(function(img, i) { %><img src="<%= img.src %>" alt="<%= img.alt %>"<% if (img.position) { %> style="object-position: <%= img.position %>"<% } %> loading="<%= i ? 'lazy' : 'eager' %>" decoding="async" width="1600" height="1200"><% }); %>
             </div>
             <button type="button" class="post-carousel-btn post-carousel-btn--prev" data-dir="-1" aria-label="Previous Photo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <button type="button" class="post-carousel-btn post-carousel-btn--next" data-dir="1" aria-label="Next Photo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
