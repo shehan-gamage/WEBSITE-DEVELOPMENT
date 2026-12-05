@@ -58,7 +58,7 @@ export const posts = [
       { src: '/images/blog/holiday-donation-drive-lady-ridgeway.jpg', alt: 'SRP team members with Lady Ridgeway Hospital staff and the donated soft toys', position: 'center 15%' },
       { src: '/images/blog/holiday-donation-drive-foundation-of-goodness.jpg', alt: 'SRP team members handing donations to the Foundation of Goodness' },
     ],
-    featured: false,
+    featured: true,
     popular: false,
     body: [
       { p: 'This holiday season, our teams across Colombo, Galle and Matara came together for a donation drive — collecting pre-loved clothes, shoes, toys, household items, stationery and other everyday essentials.' },
@@ -89,7 +89,7 @@ export const posts = [
     author: A.madushini,
     date: '2026-06-24',
     image: '/images/services/incorporation-governance.jpg',
-    featured: true,
+    featured: false,
     popular: true,
     body: [
       { p: 'A company’s share register identifies its legal shareholders — but it does not always reveal the individual who ultimately benefits from, or controls, the business. Behind a registered corporate shareholder there may be another company, a nominee, a trust, or a chain of entities, and somewhere at the end of that chain sits a real person.' },
