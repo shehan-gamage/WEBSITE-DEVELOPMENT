@@ -816,6 +816,44 @@
   background: var(--gold);
 }
 
+.post-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 8px 0 32px;
+}
+.post-photos img {
+  width: 100%; height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+  display: block;
+}
+@media (max-width: 600px) { .post-photos { grid-template-columns: 1fr; } }
+
+.post-callout {
+  margin: 32px 0;
+  padding: 22px 26px;
+  background: var(--surface-subtle);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+}
+.post-callout-label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-family);
+  font-size: 12.5px;
+  font-weight: var(--fw-bold);
+  letter-spacing: .02em;
+  color: var(--gold-dark);
+}
+.post-body .post-callout p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--text-dark);
+}
+
 .post-author-card {
   display: flex; align-items: center; gap: 16px;
   margin-top: 44px; padding: 22px 24px;

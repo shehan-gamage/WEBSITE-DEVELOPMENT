@@ -430,7 +430,7 @@ app.get('/blog/:slug', (req, res, next) => {
   res.render('blog-post', {
     activePage: 'blog',
     title: `${post.title} | SRP Insights`,
-    description: post.excerpt,
+    description: post.description || post.excerpt,
     ogType: 'article',
     ogImage: res.locals.siteBase + post.image,
     articleMeta: {

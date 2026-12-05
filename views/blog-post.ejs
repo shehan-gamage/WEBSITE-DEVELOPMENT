@@ -46,6 +46,15 @@
           <ul>
             <% block.list.forEach(function(item) { %><li><%= item %></li><% }); %>
           </ul>
+        <% } else if (block.images) { %>
+          <div class="post-photos">
+            <% block.images.forEach(function(img) { %><img src="<%= img.src %>" alt="<%= img.alt %>" loading="lazy" decoding="async" width="1600" height="1200"><% }); %>
+          </div>
+        <% } else if (block.quote) { %>
+          <blockquote class="post-callout">
+            <% if (block.label) { %><span class="post-callout-label"><%= block.label %></span><% } %>
+            <p><%= block.quote %></p>
+          </blockquote>
         <% } else if (block.p) { %>
           <p><%= block.p %></p>
         <% } %>

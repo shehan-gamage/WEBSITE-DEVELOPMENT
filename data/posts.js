@@ -7,6 +7,9 @@
      { p:  '…' }   paragraph
      { h2: '…' }   section heading
      { list: [] }  bullet list
+     { quote: '…', label: '…' }  set-apart callout (label optional)
+     { images: [{ src, alt }] }  photo row (two side by side, stacked on phones)
+   Optional `description` overrides the excerpt as the meta description.
    ═══════════════════════════════════════════════════ */
 
 export const categories = [
@@ -34,9 +37,46 @@ const A = {
   shanika: { name: 'Shanika Fernando',      role: 'Head of Research',  department: 'Research',                           avatar: '/images/team/shanika.jpg' },
   ramesh:  { name: 'Ramesh Kumarage',       role: 'Head of HR Services', department: 'Human Resources',                  avatar: '/images/team/ramesh.jpg' },
   azmar:   { name: 'Mohamed Azmar Huzair',  role: 'Head of International Accounting', department: 'Corporate Compliance / Tax & Finance', avatar: '/images/team/azmar.jpg' },
+  rochelle:{ name: 'Rochelle DonPaul',      role: 'Head of International Business Development', avatar: '/images/team/rochelle.jpg' },
 };
 
 export const posts = [
+  {
+    slug: 'spreading-joy-holiday-season-donation-drive',
+    title: 'Spreading Joy This Holiday Season: SRP International’s Island-Wide Donation Drive',
+    excerpt: 'This holiday season, our teams across Colombo, Galle and Matara came together to collect and donate essentials to three organisations serving their communities — a small effort with a lot of heart behind it.',
+    description: 'SRP International’s teams in Colombo, Galle and Matara ran a holiday donation drive, giving to three Sri Lankan charities.',
+    category: 'news',
+    author: A.rochelle,
+    date: '2026-12-05',
+    image: '/images/blog/holiday-donation-drive.jpg',
+    featured: false,
+    popular: false,
+    body: [
+      { p: 'This holiday season, our teams across Colombo, Galle and Matara came together for a donation drive — collecting pre-loved clothes, shoes, toys, household items, stationery and other everyday essentials.' },
+
+      { h2: 'A Team Effort From Start to Finish' },
+      { p: 'From gathering donations across our three offices to sorting and packing everything together, it was a genuine team effort — and one we enjoyed being part of. What began as a simple collection quickly became a shared project the whole team rallied behind.' },
+
+      { h2: 'Where the Donations Went' },
+      { p: 'Thanks to everyone’s generosity, we were able to share what we collected with three organisations doing meaningful work in their communities:' },
+      { list: [
+        'The Salvation Army — supporting welfare and relief efforts across Sri Lanka',
+        'The Foundation of Goodness — empowering rural communities in the South',
+        'Lady Ridgeway Hospital — bringing toys and essentials to the children’s ward',
+      ] },
+      { images: [
+        { src: '/images/blog/holiday-donation-drive-lady-ridgeway.jpg', alt: 'SRP team members with Lady Ridgeway Hospital staff and the donated soft toys' },
+        { src: '/images/blog/holiday-donation-drive-foundation-of-goodness.jpg', alt: 'SRP team members handing donations to the Foundation of Goodness' },
+      ] },
+
+      { h2: 'A Small Effort, A Heartfelt One' },
+      { p: 'It was a simple initiative, but a sincere one, and we’re grateful to everyone who contributed and helped bring it together.' },
+
+      { quote: 'Giving doesn’t have to be grand to matter. A coordinated effort across three offices showed how small, collective acts add up to real impact.', label: 'Key Insight' },
+      { quote: '“Here’s hoping these little acts of kindness bring a few extra smiles to someone this holiday season.”' },
+    ],
+  },
   {
     slug: 'sri-lanka-ubo-compliance-2026',
     title: 'Who Really Owns the Company? Understanding UBO Compliance in Sri Lanka',
@@ -596,7 +636,7 @@ export function categoryName(slug) {
 /* Estimated reading time from the body word count (~200 wpm). */
 export function readingTime(post) {
   const words = (post.body || []).reduce((n, b) => {
-    const text = b.p || b.h2 || (b.list ? b.list.join(' ') : '');
+    const text = b.p || b.h2 || b.quote || (b.list ? b.list.join(' ') : '');
     return n + text.split(/\s+/).filter(Boolean).length;
   }, post.title.split(/\s+/).length);
   return Math.max(2, Math.ceil(words / 200));
