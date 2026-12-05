@@ -8,7 +8,7 @@
      { h2: '…' }   section heading
      { list: [] }  bullet list
      { quote: '…', label: '…' }  set-apart callout (label optional)
-     { images: [{ src, alt }] }  photo row (two side by side, stacked on phones)
+     { images: [{ src, alt }] }  photo carousel (loads /js/blog-post.js)
    Optional `description` overrides the excerpt as the meta description.
    ═══════════════════════════════════════════════════ */
 
@@ -66,6 +66,7 @@ export const posts = [
         'Lady Ridgeway Hospital — bringing toys and essentials to the children’s ward',
       ] },
       { images: [
+        { src: '/images/blog/holiday-donation-drive.jpg', alt: 'SRP team members presenting donation boxes to The Salvation Army beside a Christmas tree' },
         { src: '/images/blog/holiday-donation-drive-lady-ridgeway.jpg', alt: 'SRP team members with Lady Ridgeway Hospital staff and the donated soft toys' },
         { src: '/images/blog/holiday-donation-drive-foundation-of-goodness.jpg', alt: 'SRP team members handing donations to the Foundation of Goodness' },
       ] },

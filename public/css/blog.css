@@ -816,20 +816,55 @@
   background: var(--gold);
 }
 
-.post-photos {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin: 8px 0 32px;
+/* Photo carousel: native scroll-snap (swipe works without JS);
+   blog-post.js adds the arrows and dots. */
+.post-carousel { position: relative; margin: 8px 0 32px; }
+.post-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  border-radius: var(--radius-xl);
 }
-.post-photos img {
+.post-carousel-track::-webkit-scrollbar { display: none; }
+.post-carousel-track:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.post-carousel-track img {
+  flex: 0 0 100%;
   width: 100%; height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: var(--radius-xl);
+  scroll-snap-align: center;
   display: block;
 }
-@media (max-width: 600px) { .post-photos { grid-template-columns: 1fr; } }
+.post-carousel-btn {
+  position: absolute; top: calc(50% - 16px);
+  transform: translateY(-50%);
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.92);
+  color: var(--navy);
+  box-shadow: 0 4px 14px rgba(3,16,63,.18);
+  cursor: pointer;
+}
+.post-carousel-btn--prev { left: 12px; }
+.post-carousel-btn--next { right: 12px; }
+.post-carousel-btn:disabled { opacity: 0; pointer-events: none; }
+.post-carousel-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.post-carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+.post-carousel-dots button {
+  width: 8px; height: 8px; padding: 0;
+  border: 0; border-radius: 4px;
+  background: var(--gray-200);
+  cursor: pointer;
+  transition: width .2s, background .2s;
+}
+.post-carousel-dots button[aria-current="true"] { width: 22px; background: var(--gold); }
+@media (prefers-reduced-motion: reduce) {
+  .post-carousel-track { scroll-behavior: auto; }
+  .post-carousel-dots button { transition: none; }
+}
 
 .post-callout {
   margin: 32px 0;

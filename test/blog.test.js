@@ -43,11 +43,20 @@ describe('article page', () => {
     expect(res.text).toContain('<span class="post-callout-label">Key Insight</span>');
   });
 
-  it('renders an images block as a photo row with alt text', async () => {
+  it('renders an images block as a carousel and loads its script', async () => {
     const { default: app } = await import('../server.js');
     const res = await request(app).get('/blog/spreading-joy-holiday-season-donation-drive');
-    const row = res.text.match(/<div class="post-photos">([\s\S]*?)<\/div>/)[1];
-    expect(row.match(/<img /g)).toHaveLength(2);
-    expect(row).toContain('alt="SRP team members handing donations to the Foundation of Goodness"');
+    const track = res.text.match(/<div class="post-carousel-track"[^>]*>([\s\S]*?)<\/div>/)[1];
+    expect(track.match(/<img /g)).toHaveLength(3);
+    expect(track).toContain('alt="SRP team members handing donations to the Foundation of Goodness"');
+    expect(res.text.match(/data-go="/g)).toHaveLength(3);
+    expect(res.text).toContain('/js/blog-post.js?v=');
+  });
+
+  it('does not load the carousel script on articles without photos', async () => {
+    const { default: app } = await import('../server.js');
+    const post = posts.find((p) => !p.body.some((b) => b.images));
+    const res = await request(app).get(`/blog/${post.slug}`);
+    expect(res.text).not.toContain('/js/blog-post.js');
   });
 });
