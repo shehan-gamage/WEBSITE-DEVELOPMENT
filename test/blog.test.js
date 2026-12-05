@@ -43,20 +43,25 @@ describe('article page', () => {
     expect(res.text).toContain('<span class="post-callout-label">Key Insight</span>');
   });
 
-  it('renders an images block as a carousel and loads its script', async () => {
+  it('replaces the cover with a carousel when the post has a gallery', async () => {
     const { default: app } = await import('../server.js');
     const res = await request(app).get('/blog/spreading-joy-holiday-season-donation-drive');
-    const track = res.text.match(/<div class="post-carousel-track"[^>]*>([\s\S]*?)<\/div>/)[1];
+    const cover = res.text.match(/<div class="post-cover">([\s\S]*?)<!-- ══ BODY/)[1];
+    const track = cover.match(/<div class="post-carousel-track"[^>]*>([\s\S]*?)<\/div>/)[1];
     expect(track.match(/<img /g)).toHaveLength(3);
     expect(track).toContain('alt="SRP team members handing donations to the Foundation of Goodness"');
-    expect(res.text.match(/data-go="/g)).toHaveLength(3);
+    expect(cover.match(/data-go="/g)).toHaveLength(3);
+    const body = res.text.split('<div class="post-body">')[1];
+    expect(body).not.toContain('post-carousel');
     expect(res.text).toContain('/js/blog-post.js?v=');
   });
 
-  it('does not load the carousel script on articles without photos', async () => {
+  it('keeps the single cover image and skips the script without a gallery', async () => {
     const { default: app } = await import('../server.js');
-    const post = posts.find((p) => !p.body.some((b) => b.images));
+    const post = posts.find((p) => !p.gallery);
     const res = await request(app).get(`/blog/${post.slug}`);
+    expect(res.text).not.toContain('post-carousel');
+    expect(res.text).toContain(`<img src="${post.image}"`);
     expect(res.text).not.toContain('/js/blog-post.js');
   });
 });

@@ -8,8 +8,10 @@
      { h2: '…' }   section heading
      { list: [] }  bullet list
      { quote: '…', label: '…' }  set-apart callout (label optional)
-     { images: [{ src, alt }] }  photo carousel (loads /js/blog-post.js)
    Optional `description` overrides the excerpt as the meta description.
+   Optional `gallery: [{ src, alt }]` replaces the cover image with a photo
+   carousel (loads /js/blog-post.js); `image` still feeds cards and social
+   previews.
    ═══════════════════════════════════════════════════ */
 
 export const categories = [
@@ -50,6 +52,11 @@ export const posts = [
     author: A.rochelle,
     date: '2026-12-05',
     image: '/images/blog/holiday-donation-drive.jpg',
+    gallery: [
+      { src: '/images/blog/holiday-donation-drive.jpg', alt: 'SRP team members presenting donation boxes to The Salvation Army beside a Christmas tree' },
+      { src: '/images/blog/holiday-donation-drive-lady-ridgeway.jpg', alt: 'SRP team members with Lady Ridgeway Hospital staff and the donated soft toys' },
+      { src: '/images/blog/holiday-donation-drive-foundation-of-goodness.jpg', alt: 'SRP team members handing donations to the Foundation of Goodness' },
+    ],
     featured: false,
     popular: false,
     body: [
@@ -64,11 +71,6 @@ export const posts = [
         'The Salvation Army — supporting welfare and relief efforts across Sri Lanka',
         'The Foundation of Goodness — empowering rural communities in the South',
         'Lady Ridgeway Hospital — bringing toys and essentials to the children’s ward',
-      ] },
-      { images: [
-        { src: '/images/blog/holiday-donation-drive.jpg', alt: 'SRP team members presenting donation boxes to The Salvation Army beside a Christmas tree' },
-        { src: '/images/blog/holiday-donation-drive-lady-ridgeway.jpg', alt: 'SRP team members with Lady Ridgeway Hospital staff and the donated soft toys' },
-        { src: '/images/blog/holiday-donation-drive-foundation-of-goodness.jpg', alt: 'SRP team members handing donations to the Foundation of Goodness' },
       ] },
 
       { h2: 'A Small Effort, A Heartfelt One' },

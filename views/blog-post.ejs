@@ -30,10 +30,23 @@
       </div>
     </header>
 
-    <!-- Cover image -->
+    <!-- Cover image, or a photo carousel when the post has a gallery -->
     <div class="post-cover">
       <div class="container">
-        <img src="<%= post.image %>" alt="<%= post.title %>" width="1200" height="600">
+        <% if (post.gallery) { %>
+          <div class="post-carousel" data-carousel aria-roledescription="carousel" aria-label="Event Photos">
+            <div class="post-carousel-track" tabindex="0">
+              <% post.gallery.forEach(function(img, i) { %><img src="<%= img.src %>" alt="<%= img.alt %>" loading="<%= i ? 'lazy' : 'eager' %>" decoding="async" width="1600" height="1200"><% }); %>
+            </div>
+            <button type="button" class="post-carousel-btn post-carousel-btn--prev" data-dir="-1" aria-label="Previous Photo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="post-carousel-btn post-carousel-btn--next" data-dir="1" aria-label="Next Photo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="post-carousel-dots">
+              <% post.gallery.forEach(function(img, i) { %><button type="button" data-go="<%= i %>" aria-label="Show Photo <%= i + 1 %>"<%- i ? '' : ' aria-current="true"' %>></button><% }); %>
+            </div>
+          </div>
+        <% } else { %>
+          <img src="<%= post.image %>" alt="<%= post.title %>" width="1200" height="600">
+        <% } %>
       </div>
     </div>
 
@@ -46,17 +59,6 @@
           <ul>
             <% block.list.forEach(function(item) { %><li><%= item %></li><% }); %>
           </ul>
-        <% } else if (block.images) { %>
-          <div class="post-carousel" data-carousel aria-roledescription="carousel" aria-label="Event Photos">
-            <div class="post-carousel-track" tabindex="0">
-              <% block.images.forEach(function(img, i) { %><img src="<%= img.src %>" alt="<%= img.alt %>" loading="<%= i ? 'lazy' : 'eager' %>" decoding="async" width="1600" height="1200"><% }); %>
-            </div>
-            <button type="button" class="post-carousel-btn post-carousel-btn--prev" data-dir="-1" aria-label="Previous Photo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button type="button" class="post-carousel-btn post-carousel-btn--next" data-dir="1" aria-label="Next Photo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <div class="post-carousel-dots">
-              <% block.images.forEach(function(img, i) { %><button type="button" data-go="<%= i %>" aria-label="Show Photo <%= i + 1 %>"<%- i ? '' : ' aria-current="true"' %>></button><% }); %>
-            </div>
-          </div>
         <% } else if (block.quote) { %>
           <blockquote class="post-callout">
             <% if (block.label) { %><span class="post-callout-label"><%= block.label %></span><% } %>

@@ -448,7 +448,7 @@ app.get('/blog/:slug', (req, res, next) => {
       ]),
     ],
     pageCss: 'blog.css',
-    pageJs: post.body.some(b => b.images) ? 'blog-post.js' : null,
+    pageJs: post.gallery ? 'blog-post.js' : null,
     post, related,
     categoryName, readingTime,
   });
