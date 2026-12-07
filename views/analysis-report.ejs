@@ -127,7 +127,7 @@
         <h2>Interest Rates</h2>
         <div class="report-table-wrap">
           <table class="report-table">
-            <thead><tr><th>Rate type</th><th><%= edition.cols.cur %></th><th><%= edition.cols.prev %></th><th>Change (%)</th></tr></thead>
+            <thead><tr><th>Rate type</th><th><%= edition.cols.cur %></th><th><%= edition.cols.prev %></th><th><%= edition.rateChgLabel || 'Change (%)' %></th></tr></thead>
             <tbody>
               <% edition.interestRates.forEach(function(r){ %>
               <tr<%= r.sub ? ' class="sub"' : '' %>><td><%= r.name %></td><td><%= r.cur || '' %></td><td><%= r.prev || '' %></td><td><%= r.chg || '' %></td></tr>
@@ -143,7 +143,7 @@
         <h2>Inflation (Headline)</h2>
         <div class="report-table-wrap">
           <table class="report-table">
-            <thead><tr><th>Inflation</th><th><%= edition.cols.cur %></th><th><%= edition.cols.prev %></th><th>Change (%)</th></tr></thead>
+            <thead><tr><th>Inflation</th><th><%= edition.cols.cur %></th><th><%= edition.cols.prev %></th><th><%= edition.inflationChgLabel || 'Change (%)' %></th></tr></thead>
             <tbody>
               <tr><td><%= edition.inflationHeadline.name %></td><td><%= edition.inflationHeadline.cur %></td><td><%= edition.inflationHeadline.prev %></td><td><%= edition.inflationHeadline.chg %></td></tr>
             </tbody>
